@@ -6,7 +6,7 @@ about=AddressX uses the DataMap Europe address service for Bulgaria. Search with
 
     Requires internet access and an AddressX account. Search text, addresses and coordinates used for lookups are sent to the AddressX API. Features and usage limits depend on your account. The interface is in Bulgarian.
 about[bg]=Потърсете адрес с подсказки и го добавете в картата. Разширените инструменти включват пакетно и обратно геокодиране и справка за кредити. Необходими са интернет и акаунт за AddressX. Адресите и координатите за справка се изпращат към AddressX API. Достъпът до функциите зависи от акаунта.
-version=1.5.0
+version=1.5.1
 qgisMinimumVersion=3.40
 qgisMaximumVersion=3.99
 author=DataMap Europe
@@ -15,7 +15,8 @@ homepage=https://github.com/datamapeurope/addressx-qgis#readme
 repository=https://github.com/datamapeurope/addressx-qgis
 tracker=https://github.com/datamapeurope/addressx-qgis/issues
 license=GPL-2.0-or-later
-changelog=1.5.0: Use the QGIS network manager for API requests and add English repository metadata.
+changelog=1.5.1: Represent an absent authentication token without a string literal.
+    1.5.0: Use the QGIS network manager for API requests and add English repository metadata.
 tags=geocoding, reverse geocoding, address search, autocomplete, Bulgaria
 category=Vector
 icon=icon.svg
