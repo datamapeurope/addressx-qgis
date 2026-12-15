@@ -11,8 +11,7 @@ from qgis.PyQt.QtNetwork import QNetworkReply, QNetworkRequest
 from qgis.core import QgsNetworkAccessManager
 
 
-SERVERS = ("https://addrs1.datamap.bg/api/v1", "https://addrs.datamap.bg/api/v1",
-           "https://addrs1.datamap.bg:3003/api/v1", "https://addrs.datamap.bg:3003/api/v1")
+SERVERS = ("https://addrs1.datamap.bg:3003/api/v1", "https://addrs.datamap.bg:3003/api/v1")
 BATCH_SIZE = 20
 
 
