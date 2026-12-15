@@ -1,61 +1,24 @@
-# AddressX за QGIS
+# AddressX for QGIS
 
-Търсене и геокодиране на български адреси. Изисква QGIS 3.40 или по-нова версия от серията 3.x и AddressX потребител. Плъгинът използва Python и библиотеките, включени в QGIS.
+Search for a Bulgarian address as you type, select a suggestion and add it as a point in your QGIS project. Advanced tools geocode addresses from layers or tables, reverse geocode coordinates or point layers, and show API credit usage.
 
-## Инсталиране
+## Requirements
 
-1. В QGIS отворете **Разширения → Управление и инсталиране на разширения → Инсталиране от ZIP**.
-2. Изберете **AddressX-for-QGIS.zip**. Отворете **Разширения → AddressX → AddressX – адреси** или използвайте иконата в лентата.
-3. Изберете базов адрес на сървъра и въведете потребител и парола за AddressX. Паролата и токенът се пазят в паметта до края на сесията. В настройките на QGIS се запазва само последният избран сървър.
+- QGIS 3.40 or later in the 3.x series. The interface is currently in Bulgarian.
+- Internet access and a DataMap Europe AddressX account with rights for the methods you plan to use. Account permissions and credit limits can vary.
+- The plugin uses the Python components built into QGIS and the QGIS network manager.
 
-## Избор на изглед
+## Install and try
 
-При първо отваряне се вижда **Търсене на адрес**. Бутонът **Връзка с AddressX** прибира или показва настройките за сървър и вход.
+1. In QGIS, open **Plugins → Manage and Install Plugins → Install from ZIP**. Select the AddressX release ZIP and install it. Open **AddressX – адреси** from the plugins menu or toolbar.
+2. Open **Връзка с AddressX**, select the API server given for your account, and enter your AddressX username and password. If you need a review or trial account, reach DataMap Europe at [office@datamap.bg](mailto:office@datamap.bg).
+3. Type **София, жк Младост 1, бл. 79, вх. А** in the address box. Select a result and press **Добави точка в картата**.
+4. Open **Разширени инструменти** for batch geocoding, reverse geocoding and credits. Load one of the files in [examples](examples/) through the QGIS delimited text importer with a semicolon separator. For address geocoding choose **No geometry** and select the `address` field. For reverse geocoding choose either the point geometry or the `lon` and `lat` fields in EPSG:4326.
 
-Натиснете **Разширени инструменти**, за да покажете табовете за пакетно и обратно геокодиране и кредити. **Само търсене на адрес** връща началния изглед. QGIS запомня режима.
+Detailed Bulgarian instructions are in the [plugin guide](qgis_addressx/README.md).
 
-## Търсене на единичен адрес
+## Data and access
 
-1. Въведете адрес, например **София, жк Младост 1, бл. 79, вх. А**, и изчакайте предложенията. Те се зареждат автоматично след поне 3 знака и кратка пауза. Enter пуска търсенето веднага, когато списъкът е празен.
-2. В **Още опции** по избор въведете петцифрен код по ЕКАТТЕ. За София той е **68134**. Отметката **Само актуални адреси** е включена по подразбиране.
-3. Щракнете върху предложение или го изберете със стрелките и Enter. Плъгинът зарежда адреса и координатите. За справка по идентификатор отворете **Още опции**, въведете DataMap ID и натиснете **Извлечи адрес и координати**. За примера може да използвате `68134004992001`.
-4. Натиснете **Добави точка в картата**. Точките се натрупват във временния слой **AddressX – намерени адреси**. Адрес без валидни координати може да се прегледа в панела.
+The plugin sends the address searches, address records or coordinates involved in a lookup to the selected AddressX API server. Credentials are sent to the AddressX authentication endpoint over HTTPS. The password and access token stay in memory during the plugin session. QGIS settings remember the server and display mode.
 
-## Пакетно геокодиране
-
-Отворете **Разширени инструменти → Пакетно геокодиране**. Заредете в QGIS векторен слой или таблица. За CSV използвайте **Добавяне на слой с разделен текст**, задайте разделител **`;`** и изберете таблица без геометрия, ако файлът съдържа само адреси. В плъгина изберете слой, колона с пълния адрес и по избор **Само избраните обекти**.
-
-Резултатът е временен точков слой в EPSG:4326. Той съдържа `source_fid`, входния адрес, нормализирания адрес, DataMap ID, dcode, полета DM_*, точност, X/Y и статуса за всеки кандидат. Всеки кандидат е отделен ред. Редовете със статус `NO_MATCH`, `EMPTY_ADDRESS`, `NO_COORDINATES` или `NOT_PROCESSED` се пазят без геометрия. Изходният слой е отделен от входния.
-
-За постоянен запис щракнете с десен бутон върху резултатния слой и изберете **Експорт → Запазване на обекти като…**. Изберете GeoPackage или CSV. За CSV можете да зададете разделител `;` в настройките за износ.
-
-## Обратно геокодиране
-
-В таба **Обратно геокодиране** въведете X (географска дължина) и Y (географска ширина) в WGS 84 или натиснете **Вземи центъра на картата**. При различна проекция на картата плъгинът преобразува центъра до WGS 84. Натиснете **Намери най-близък адрес**. При налични координати можете да добавите намерения адрес като точка. Разстоянието се показва, когато присъства в отговора.
-
-## Обратно геокодиране от слой
-
-1. В таба **Обратно от слой** изберете векторен слой или таблица. Ако искате да обработите само маркирани обекти, включете **Само избраните обекти**.
-2. За редове без използваема точкова геометрия изберете **Резервно поле X** и **Резервно поле Y**. По подразбиране координатната им система е WGS 84 (EPSG:4326). Ако полетата съдържат проектирани координати, изберете тяхната координатна система. Геометрията на слоя, когато е налична, се преобразува от координатната система на самия слой.
-3. Натиснете **Намери адресите за слоя**. Плъгинът изпраща по една заявка към `nearest-feature` за ред с валидни координати. Можете да прекратите обработката от бутона **Прекрати**.
-
-Изходът е временен точков слой с намерения адрес, координатите му, разстоянието при наличност и `source_fid` за връзка с входа. Полетата `input_x` и `input_y` съдържат координатите на заявката в WGS 84, а `coordinate_source` показва дали идват от геометрията или от полетата. Редове без входни координати, без съвпадение или с прекъсната обработка остават в таблицата със статус. Входният слой се запазва.
-
-## Кредити и достъп
-
-В таба **Кредити** изберете текущия или последния приключил период и натиснете **Провери кредитите**. Справката показва лимит, оставащи кредити, брой заявки и елементи по метод и набор от данни. „—“ означава липсваща стойност.
-
-При първи отказ от API с HTTP 403 за конкретен метод плъгинът запомня отказа за текущия сървър и акаунт. Табът посивява, ако за него няма работещ метод. В таба за единично търсене подсказките и справката по DataMap ID се управляват независимо според достъпа. Смяната на сървъра или данните за вход нулира тази проверка.
-
-## API и проверка
-
-- Търсене и детайли — `/addresses/suggest` и `/addresses/{datamapid}/address-data-xy-ext`.
-- Пакетно — `/address-validation/data-xy-ext` и `/address-validation/status`, до 20 входни адреса на пакет. Изчакването за резултат от всеки пакет е ограничено до около 2 минути.
-- При HTTP 403 за разширения метод справката по DataMap ID преминава към `/addresses/{datamapid}/address-data-xy`, а пакетното геокодиране преминава към `/address-validation/data-xy`. Когато базовият метод не връща структурирани адресни полета, те остават празни.
-- Обратно геокодиране — `/locations/x={lon},y={lat}/nearest-feature`. Кредити — `/accounts/activity?period=current` или `period=last`.
-- Нужни са права за съответните методи в AddressX. При прекратяване или грешка завършените пакети остават достъпни, а оставащите редове се отбелязват като необработени.
-- Проверен е с QGIS 3.40.6 и симулирани отговори от AddressX. За проверка с реалния сървър въведете валиден AddressX акаунт.
-
-## Версия за хранилището на QGIS
-
-Плъгинът използва мрежовия мениджър на QGIS, включително настройките му за прокси. Данните за вход се изпращат към избрания сървър за удостоверяване на AddressX по HTTPS. Текстът за търсене, адресите или координатите за справка се изпращат към съответния метод на AddressX API.
+See [LICENSE](LICENSE) and [NOTICE](NOTICE.md) for the plugin code and the boundary with the AddressX service. For technical feedback, use the repository issue tracker. Use a public or sample address in an issue and remove credentials and customer records from screenshots or logs.
